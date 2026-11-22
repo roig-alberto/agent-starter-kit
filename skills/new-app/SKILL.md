@@ -123,7 +123,7 @@ the dev-system repo: `~/projects/dev-system/bootstrap/`, which holds
   checklist before the first screen is built.
 - **A worker's scheduled jobs silently never run.** Every `cron.schedule` needs an explicit
   `missedExecutionTolerance` (see `references/stack.md` and `backend-patterns`).
-- **The backup sidecar fails on its first start.** Stage `./secrets/{nas_known_hosts,nas_backup_key}`
+- **The backup sidecar fails on its first start.** Stage `./secrets/{nas_known_hosts,telegram.env}` and the shared `RCLONE_CONFIG_NAS_PASS`
   (0600, gitignored) **before** the first container start.
 - **The NAS dead-man's-switch alerts for a healthy app.** The glob in `nas-deadman-check.sh` does not match
   the dump names; fix the glob when you flip the line to `enabled=1`.
