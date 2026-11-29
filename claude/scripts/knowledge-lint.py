@@ -23,6 +23,7 @@ DESC_MAX = 800
 BODY_MAX = 150
 STAMP_DAYS = 90
 PENDING_DAYS = 30
+HARVEST_CAP = 30  # retro skill: over 30 pending, clear the oldest to 20 or fewer
 # Docs that must point at FLEET.md instead of restating live facts.
 NO_LIVE_FACTS = [os.path.join(CLAUDE, "RULES.md"), os.path.join(CLAUDE, "ENVIRONMENT.md"),
                  os.path.join(SKILLS, "fleet-ops", "references", "port-registry.md")]
@@ -237,6 +238,9 @@ def check_harvest():
         err(path, "unticked entry under ## Processed")
     if re.search(r"^- \[x\]", pending.split("## Pending", 1)[1], re.M):
         err(path, "ticked entry under ## Pending; move it to ## Processed")
+    count = len(re.findall(r"^- \[ \]", pending, re.M))
+    if count > HARVEST_CAP:
+        warn(path, f"{count} pending entries, over the cap of {HARVEST_CAP}; run retro and clear the oldest to 20 or fewer")
     for m in re.finditer(r"^- \[ \] (20\d\d-\d\d-\d\d)", pending, re.M):
         age = (TODAY - dt.date.fromisoformat(m.group(1))).days
         if age > PENDING_DAYS:

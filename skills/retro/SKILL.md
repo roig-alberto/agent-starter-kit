@@ -17,6 +17,8 @@ reads it, and always-loaded files (`AGENTS.md`, RULES.md, memory) that fill with
 
 ## Steps
 
+First count the pending HARVEST entries with the command in step 3. Above 30, do step 3 before steps 1 and 2.
+
 1. **Pick the scope and read the primary sources.** Default: this session. A named session or "the week" means
    the transcripts, never memory: Claude Code in `~/.claude/projects/<slug>/*.jsonl`, Codex in
    `~/.codex/sessions/`, OpenCode in `~/.local/share/opencode/`. Extract with a script, not by reading every
@@ -35,7 +37,13 @@ reads it, and always-loaded files (`AGENTS.md`, RULES.md, memory) that fill with
 3. **Process the HARVEST inbox.** Every `## Pending` entry in `~/.claude/HARVEST.md` older than 7 days gets one
    verdict with the filter in `references/harvest.md`: a check, a skill edit, a RULES line, the repo's docs, or
    dropped with the failed criterion. Group by repo, and report inflow against outflow.
-   Done when: each processed entry is ticked under `## Processed` with its destination or its failed criterion.
+   **Cap:** count the pending entries first:
+   `awk '/^## Pending/{p=1;next}/^## /{p=0}p && /^- \[ \]/' ~/.claude/HARVEST.md | wc -l`.
+   Above 30, this step runs before steps 1 and 2 and takes the oldest entries first, whatever their age, until
+   20 or fewer remain. The 7-day rule always applies as well: the cap adds to it and never replaces it. A cap
+   that keeps firing means inflow is too high (`references/harvest.md`, hygiene).
+   Done when: no entry older than 7 days is left pending, each processed entry is ticked under `## Processed`
+   with its destination or its failed criterion, and, if the cap fired, 20 or fewer entries are pending.
 4. **Trim memory and the always-loaded files.** For each memory under `~/.claude/projects/*/memory/`: a general
    preference moves to RULES.md (memory loads only in its own folder); a project fact still true moves to that
    repo's docs or a skill; anything stale or already in the repo is deleted. Flag an `AGENTS.md` far larger than

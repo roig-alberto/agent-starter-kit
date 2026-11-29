@@ -119,7 +119,7 @@ the dev-system repo: `~/projects/dev-system/bootstrap/`, which holds
 
 - **The build nails layout and logic but feels flat and "almost right".** Visual detail was dropped; study
   each wireframe for the items in `references/implementation.md` before coding the screen.
-- **An installable phone app ships with a misplaced bottom dock.** Apply the `ios-pwa-dock` §1 shell
+- **An installable phone app ships with a misplaced bottom dock.** Copy the `ios-pwa-dock` `assets/` shell and apply its §1 shell
   checklist before the first screen is built.
 - **A worker's scheduled jobs silently never run.** Every `cron.schedule` needs an explicit
   `missedExecutionTolerance` (see `references/stack.md` and `backend-patterns`).

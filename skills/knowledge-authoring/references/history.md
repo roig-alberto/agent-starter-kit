@@ -248,3 +248,12 @@ The description skill-creator had before the merge:
 Section 4 used to hold the five-question filter, the routing of an accepted lesson and the record format. They
 moved unchanged to `retro/references/harvest.md`, so one skill owns the inbox; this skill still writes what
 `retro` accepts. The old text began "Process the oldest first. Accept a lesson only if every answer is yes".
+
+## 2026-11-28: hand-written skills are kept, not generalized
+
+After a load of this skill, the user asked whether their hand-made animation skills had been erased or
+generalized, because those skills hold project-specific ideas that work. The 2026-10-17 skills review listed
+`animate/SKILL.md`, `animate/references/history.md` and `animate/references/ui-playbook/main.md` as edited in
+commit `0d863c6`. That commit added the playbook and changed only a few lines of the skill, but nothing in
+this skill made the agent show the user such a change first. Section 2 now requires the diff, the user's yes,
+and the specific recipes kept word for word under `references/` before a merge, trim, generalization or delete.

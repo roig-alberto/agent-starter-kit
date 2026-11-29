@@ -25,3 +25,10 @@ for this user: hand-off to a phone (an attachment that renders, or the inbox sha
 
 From Anthropic's "The unreasonable effectiveness of HTML" post: two-way pages whose "copy as prompt" button hands the
 user's changes back to Claude Code. Added to the picker and the logic page so a pick made on the phone needs no typing.
+
+## The improvement loop (2026-11-22)
+
+The user asked to keep how the agent improved the closet prototype's screens (versions 160 to 168): drive the page at
+phone size, read the screenshots, ask "would I change something?", fix, repeat until a round finds nothing, then a
+test whose every check went red once. `references/ui-loop.md` lists what the rounds actually caught there.
+- 2026-11-23, Lupa prototype: "How much to run", the mutation runner (parallel, STOP_ON, anchor pre-check, CRASH not red) and the class-clash gotcha, after a 10-minute serial run the user called too long and three class clashes in one session.

@@ -70,6 +70,9 @@ prevents wasted work, a hidden decision that an implementing agent guesses, and 
   verifies honestly at every gate and can be built by a separate agent or worktree.
 - **Write each phase as a short ticket a PM can read on a phone in under a minute.** "What are we
   building?" and "Why?" use no IDs, file names, or jargon; the user reads plans on a phone.
+- **Open an experiment or comparison plan with what is compared, in plain words.** Its first line, before
+  any phase, is one plain sentence on what is compared with what and why the answer matters. Write that
+  sentence in the user's language: Spanish when they write Spanish.
 - **Settle each shared contract in one phase.** A shared contract (an API shape, a table, an event name)
   is decided in exactly one phase, and later phases depend on it, so two phases never answer the same
   question differently.
@@ -100,6 +103,9 @@ prevents wasted work, a hidden decision that an implementing agent guesses, and 
   compiles" is not "it works."
 - **A phase reads like a work order ("add column X, wire endpoint Y").** Rewrite "What are we building?"
   as the result the user will see, and move the mechanics to Agent notes.
+- **The user reads a comparison plan and cannot say what it compares.** It happened: the plan opened with
+  the method, and the user did not understand it. Add the plain "what is compared and why" sentence at
+  the top, in the user's language, before you ask for approval.
 - **You are rebuilding prod after every small change.** Per-edit rebuilds and redeploys are the single
   biggest avoidable token sink; batch the tweaks and ask "redeploy now, or after a few more tweaks?"
 - **Confirming the UI needs a browser you cannot drive.** Ask the user for a screenshot instead of

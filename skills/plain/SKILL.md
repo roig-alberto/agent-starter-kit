@@ -25,6 +25,12 @@ failure: a shorter version that is just as unclear, because it cut words instead
    Done when: every term is defined or replaced, and the reply answers "what is this, and why should I care".
 3. **If you misread their earlier message,** say so in one line and answer what they meant instead.
    Done when: the reply addresses their actual question.
+4. **Show the text before you change it.** Re-explaining is not editing. If the re-explanation leads to cutting,
+   rewording or restoring text in a file or doc, first quote the exact current text and the exact new text, and
+   wait for the user's yes. When you put text back, say which lines came back and which stayed out. In chat,
+   do not wait for a yes: when you left something out, say in one line what.
+   Done when: every change to a file was quoted word for word and approved first, a restore names what
+   returned and what did not, and a chat reply that left something out says in one line what.
 
 ## References
 

@@ -51,7 +51,7 @@ When the `output-*` files land in `ui/inbox/<feature-slug>/`:
 1. Save the visual reference under `ui/`.
 2. Save the icon SVGs under the app's public assets, and generate the PWA icon set if it is a web or PWA
    app.
-3. For an installable phone app, also apply the `ios-pwa-dock` §1 shell checklist before the first
+3. For an installable phone app, also copy the `ios-pwa-dock` `assets/` shell and apply its §1 shell checklist before the first
    screen (see `history.md` in this directory for why).
 4. Extract the tokens into **DESIGN_TOKENS.md** as the theme source of truth.
 5. Reconcile the product name, and fold token references into the canonical docs: point `DESIGN_BRIEF.md`

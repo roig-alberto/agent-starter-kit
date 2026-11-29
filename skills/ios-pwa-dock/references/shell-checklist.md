@@ -17,12 +17,12 @@ commit. This is step 1 of `SKILL.md`.
 - [ ] Safe-area spacing defined ONCE as CSS variables and used everywhere:
       `--top-space: calc(env(safe-area-inset-top) + 14px)` (headers) and
       `--dock-bottom: max(30px, calc(env(safe-area-inset-bottom) + 10px))` (dock, bottom toasts).
-      Reference: agent-factory `web/src/styles.css`.
+      Reference: agent-factory `web/src/styles.css`. Copy-in: `assets/shell.css`.
 - [ ] Dock: `position: fixed; bottom: var(--dock-bottom)`, an opaque background, **no `backdrop-filter`**
       on the fixed element (it rides with scroll, ios-layout-traps section 4), and
       `transform: translateZ(0)` (stranding mid-fling, ios-layout-traps section 5). Page content gets
-      `padding-bottom: calc(var(--dock-bottom) + <dock height> + gap)` from the SHELL, not per screen.
-- [ ] `ResumeReseat` mounted once (copy: Shelf `components/pwa/resume-reseat.tsx`, from Aro). It heals the
+      `padding-bottom: calc(var(--dock-bottom) + <dock height> + gap)` from the SHELL, not per screen. `assets/shell.css` has it.
+- [ ] `ResumeReseat` mounted once (copy `assets/resume-reseat.tsx`; source: Shelf `components/pwa/resume-reseat.tsx`, from Aro). It heals the
       dock stranded mid-screen after the keyboard closes.
 - [ ] Sheets with inputs follow `frontend-interaction-patterns` `references/sheets.md` (no autoFocus, vaul
       `repositionInputs={false}`, a fixed-height frame with an inner scroll).

@@ -34,5 +34,7 @@ rejects a malformed inbox and warns on entries older than 30 days.
 ## Monthly hygiene
 
 - Processed entries older than 90 days leave the file; git keeps them. The file was 259 KB on 2026-10-16.
+- Cap: above 30 pending entries, `retro` step 3 runs first and processes the oldest until 20 or fewer remain.
+  Added 2026-11-28 after the 2026-11-08 review counted 79 pending and none processed that week.
 - If pending grew for a month (inflow above outflow), propose a stricter capture trigger in RULES.md instead of
   processing harder. Measured 2026-10-16: 64 pending, 54 from the last 7 days, none processed.

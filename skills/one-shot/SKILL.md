@@ -35,8 +35,13 @@ moving on.
    When the change calls anything outside the app (an API, a model, a CLI, a push, an alert), always ask its
    "Limits, failure and success" questions: rate limit or budget hit, failure and retry, what success moves.
    Skip it ONLY for genuinely mechanical asks (a typo, a copy change, an unambiguous one-liner), and even
-   then open your reply with an **"Assumptions:"** line so a wrong guess costs one correction.
-   **Exit:** a confirmed scope, explicit non-goals, and done-criteria.
+   then open your reply with an **"Assumptions:"** line so a wrong guess costs one correction. On that
+   path put the **"Proposed, not built:"** line right after it.
+   **Stay inside the ask.** The scope lists only what the user asked for. Anything you would add (an extra
+   screen or menu, a setting, a timer, an automatic behaviour such as "go idle after 1 hour") goes on one
+   **"Proposed, not built:"** line for the user to approve or drop; build none of it without a yes.
+   **Exit:** a confirmed scope of only what was asked, the "Proposed, not built:" line (an item the user
+   has not approved stays unbuilt and does not hold up the work), explicit non-goals, and done-criteria.
 2. **Run the implication sweep.** [bl: invariant] Walk EVERY line of the table in `references/implication-sweep.md` and
    answer each with "yes, load the skill" or "no".
    **Exit:** a short implications list in your reply ("schema: yes - new table + migration; secrets: no;
@@ -101,5 +106,5 @@ moving on.
 - `references/close-out.md`: the full step 6 checklist, including the harvest check.
 - `references/refactoring.md`: the steps for a change that keeps behaviour (pin, delete first, no shims, prove
   unchanged). Read it in step 3 when the change is a refactor.
-- `references/history.md`: the incidents behind the domain-concept recon rule and the pre-existing-red
-  rule, the old skill names, and why the review goes through `review-diff`.
+- `references/history.md`: the incidents behind the domain-concept recon rule, the pre-existing-red
+  rule and the "Proposed, not built" line, the old skill names, and why the review goes through `review-diff`.

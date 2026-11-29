@@ -33,3 +33,10 @@ Older docs and chats name skills that were merged on 2026-10-15. Read them as th
 - `proxmox-portability`, `app-migration` and `dependency-updates` are now `portability`.
 - `nas-offsite-backup`, `syno-nas-sftp-ops` and `telegram-alerts` are now `backups-and-alerts` (not in this kit).
 - `ui-design-references` is now part of `frontend-design`.
+
+## Extras nobody asked for (2026-10-17 skills review)
+
+`one-shot` was loaded 12 times in the reviewed week, more than any other skill, and the user pushed back
+twice after it loaded. First they declined the proposed extras and asked about extra menu screens instead.
+Then they rejected an "idle 1 hour" behaviour nobody had requested. That is why step 1 keeps the scope to
+what was asked and puts every extra on a "Proposed, not built:" line for the user to approve.

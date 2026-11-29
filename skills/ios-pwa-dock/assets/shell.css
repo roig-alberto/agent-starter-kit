@@ -1,0 +1,37 @@
+/* ios-pwa-dock shell: copy into the app's global CSS once, at scaffold time. Proven values: agent-factory
+   web/src/styles.css and the 2026-10-13 device probe (dock 44px above the real bottom). Set --dock-height
+   and the two colour variables to the app's tokens; keep everything else. */
+:root {
+  --top-space: calc(env(safe-area-inset-top) + 14px); /* headers */
+  --dock-bottom: max(30px, calc(env(safe-area-inset-bottom) + 10px)); /* dock, bottom toasts */
+  --dock-height: 56px;
+}
+
+/* min-height in dvh, never height: 100% on html/body/#root: short pages strand the dock. */
+body {
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--color-bg, #fff); /* = theme-color, the status bar colour under "default" */
+}
+
+.app-header {
+  padding-top: var(--top-space);
+}
+
+/* The shell pads the content once, so no screen hides rows under the dock. */
+.app-main {
+  padding-bottom: calc(var(--dock-bottom) + var(--dock-height) + 16px);
+}
+
+/* Opaque, its own layer, no backdrop-filter (it rides with scroll). The probe selects this element. */
+nav[aria-label="Dock"] {
+  position: fixed;
+  left: 50%;
+  bottom: var(--dock-bottom);
+  width: max-content; /* left: 50% alone caps the dock at half the viewport */
+  max-width: calc(100% - 32px);
+  height: var(--dock-height);
+  transform: translateX(-50%) translateZ(0);
+  background: var(--color-surface, #fff); /* never transparent, even if the token is unset */
+  z-index: 40;
+}

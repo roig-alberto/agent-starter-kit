@@ -99,6 +99,10 @@ screenshot reviews miss.
   prototype hides states behind interactions, so they go unreviewed and unbuilt.
 - **Propose accents as a comparison board.** Offer 3 accent variants on the same screen with a one-line
   rationale each, because that is how the user picks.
+- **When the user rejects every option, ask what was wrong before redoing.** Unless they already said it, ask one
+  question: what missed in the set (palette, type, mood, layout, or something else). Then offer a clearly
+  different direction that changes that axis, not a variation of the rejected ones, and say in one line what
+  changed. A second set of near-copies repeats the miss.
 
 ## Red flags
 

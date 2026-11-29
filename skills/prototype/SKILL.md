@@ -41,6 +41,9 @@ means UI; a backend module or a flow means logic) and state that assumption at t
   typing (`references/picker.md`, Behavior contract).
 - **Capture the answer.** When it has answered its question, write the verdict and the question it settled in the
   plan or decision log, fold the validated decision into the real code, and leave the prototype on its branch.
+- **Loop before you report.** After each change, and on "haz el loop", drive the page at phone size, screenshot
+  every state, ask "would I change something?", fix and repeat until a round finds nothing; then a test whose
+  every check went red once (`references/ui-loop.md`).
 
 ## Rules for UI variants
 
@@ -119,4 +122,6 @@ what it costs. Phase-by-phase detail and completion criteria are in `references/
   before building the harness and copy it verbatim.
 - `references/logic.md`: the logic branch: the question first, a pure liftable module, the single-file page
   with free-play buttons and guided walkthroughs. Read it for every logic run.
+- `references/ui-loop.md`: the improvement loop, what its rounds catch, and how its test is proven. Read it after
+  every UI change on a prototype.
 - `references/history.md`: where each part came from.

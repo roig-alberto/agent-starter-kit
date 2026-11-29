@@ -39,12 +39,18 @@ When the answer is YES, the deploy reply MUST include these numbered steps:
 
 ## Steps
 
-1. **New app: apply the shell checklist** in `references/shell-checklist.md`, all of it, at scaffold time.
+1. **New app: copy the shell, then apply the checklist.** Copy `assets/resume-reseat.tsx` into the app's
+   components and mount it once in the root layout. Paste `assets/shell.css` into the global CSS and give
+   the dock `<nav aria-label="Dock">`, `className="app-header"` on each header and `className="app-main"` on
+   the content wrapper, because the CSS pads by those classes. Then apply `references/shell-checklist.md`, all of it, at scaffold
+   time. Do not re-implement these pieces from the checklist.
    The core: `viewport-fit=cover`; status bar style `default`, never `black-translucent`; `theme-color` =
    the background; `min-height: 100dvh`; `--top-space` and `--dock-bottom` variables; an opaque fixed dock
    with `translateZ(0)` and no `backdrop-filter`; `ResumeReseat` mounted once.
    Done when: every box in `references/shell-checklist.md` is ticked in the first UI commit.
-2. **A dock or spacing report: measure first.** Paste the probe from `references/launch-probe.md` (about 40
+2. **A dock or spacing report: measure first.** A repeat report ("the dock again", "same dock issue", "it
+   still has the same issue", or any report after a dock fix shipped) starts from the probe numbers: make no
+   CSS or meta change until a `standalone: true` `DIAG` line is in the log. Paste the probe from `references/launch-probe.md` (about 40
    lines of client code plus a log-only endpoint) and deploy; one headless hit must show a `DIAG` line in
    the server log. Tell the user ONE thing: "open the app from the home screen, wait 3 s, scroll once" (and
    "reinstall first" if a meta tag changed since install). Read the readings yourself
@@ -86,6 +92,8 @@ Add a row only after the fix is proven on the device, with the reading.
 
 ## References
 
+- `assets/resume-reseat.tsx` and `assets/shell.css`: the copy-in shell (the device-proven `ResumeReseat`
+  from Aro, the dock CSS with `--top-space` and `--dock-bottom`). Copy them for every new installable app.
 - `references/shell-checklist.md`: the full scaffold-time checklist, one failure per line. Read it for
   every new installable app.
 - `references/launch-probe.md`: the client probe, the server endpoint, and how to read the log. Read it for

@@ -43,6 +43,7 @@ when earned here, full sentences, no long dashes, no live facts, and history mov
 - Encode only what was earned on this box (a gotcha, a decision, a measured fact). Generic advice a model already knows is noise.
 - Run the no-op test on every sentence: if the model would do the same thing without it, delete the whole sentence, not a few words. Settle a disagreement about a sentence by running the skill, not by arguing.
 - Point at a file, command, or `--help` output instead of copying what it says. A copy is a cache that goes stale; copy only what an agent cannot find by looking (the reason, the unwritten convention, the gotcha).
+- A skill or section the user wrote by hand holds project-specific recipes that work; the user says so, or its `references/history.md` or git log shows it, and when unsure, ask. Before an edit that merges, shortens, generalizes or deletes it, show the user the diff and wait for a yes. Move every specific recipe you would cut, word for word, into a file under a `references/` folder that survives the edit, with a pointer from that skill's SKILL.md. When the skill is merged, use the merged skill's folder; when it is deleted, ask the user which skill keeps the recipes, because its own folder goes with it.
 - Use leading words: name a recurring idea with one short word the model already knows (a check that goes *red* on the bug, a *tight* loop) and repeat that word, instead of spelling out the same idea in a sentence each time. A familiar word brings its meaning for free; an invented one must be defined.
 - Group project invariants by subject, never by version: a `## v3 rules` section grows until it contradicts itself.
 - Tracker files (FEATURES.md, PLAN.md) describe the code as it is. Write a status line from the code you just read, and mark a spec item superseded (with the reason) when a later decision made it unreachable.
@@ -99,6 +100,7 @@ Done when: both commands above print zero errors and zero lost tokens, pasted in
 - Two agents restructuring one skill directory, or a restructure left running across a turn boundary. A reference file went to 0 bytes and was committed as if finished.
 - A tracker line copied from the plan instead of the code. A status doc claimed a feature for two days that was never built.
 - A command written into an `AGENTS.md` that was never run. A documented test command stayed broken for weeks.
+- Generalizing or trimming a skill the user wrote by hand without showing them the diff. After an edit to `animate`, the user had to ask whether their own recipes were erased.
 
 ## Gotchas
 
